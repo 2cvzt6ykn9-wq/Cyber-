@@ -1,0 +1,153 @@
+
+
+<!DOCTYPE html>
+
+<html lang="cs">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>CYBER TRACKER</title>
+
+<style>
+
+body {
+
+  background:#050b08;
+
+  color:#00ff75;
+
+  font-family:monospace;
+
+  padding:20px;
+
+}
+
+h1 {
+
+  text-align:center;
+
+  text-shadow:0 0 15px #00ff75;
+
+}
+
+.panel {
+
+  background:#07140d;
+
+  border:1px solid #00ff75;
+
+  border-radius:12px;
+
+  padding:16px;
+
+  margin:20px 0;
+
+  overflow-wrap:anywhere;
+
+}
+
+button {
+
+  background:#00ff75;
+
+  color:black;
+
+  border:0;
+
+  padding:12px;
+
+  border-radius:7px;
+
+  font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>CYBER TRACKER</h1>
+
+<p align="center">DEVICE INFORMATION SYSTEM</p>
+
+<div class="panel">
+
+<h3>DEVICE INFORMATION</h3>
+
+<p id="device"></p>
+
+<p id="browser"></p>
+
+<p id="screen"></p>
+
+<p id="time"></p>
+
+</div>
+
+<div class="panel">
+
+<h3>LOCATION ACCESS</h3>
+
+<p>Poloha se sdílí pouze po tvém souhlasu.</p>
+
+<button onclick="getLocation()">POVOLIT POLOHU</button>
+
+<p id="location">Čeká na povolení.</p>
+
+</div>
+
+<script>
+
+document.getElementById("device").textContent =
+
+"Platforma: " + navigator.platform;
+
+document.getElementById("browser").textContent =
+
+"Prohlížeč: " + navigator.userAgent;
+
+document.getElementById("screen").textContent =
+
+"Rozlišení: " + screen.width + " x " + screen.height;
+
+document.getElementById("time").textContent =
+
+"Čas: " + new Date().toLocaleString();
+
+function getLocation() {
+
+ navigator.geolocation.getCurrentPosition(
+
+  function(pos) {
+
+   document.getElementById("location").textContent =
+
+   "Poloha: " + pos.coords.latitude +
+
+   ", " + pos.coords.longitude;
+
+  },
+
+  function() {
+
+   document.getElementById("location").textContent =
+
+   "Přístup k poloze nebyl povolen.";
+
+  }
+
+ );
+
+}
+
+</script>
+
+</body>
+
+</html>
